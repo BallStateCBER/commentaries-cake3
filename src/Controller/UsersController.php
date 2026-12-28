@@ -362,14 +362,16 @@ class UsersController extends AppController
         $this->set(compact('user'));
 
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $user = $this->Users->patchEntity($user, $this->request->getData());
-            if ($this->request->getData('password') != $this->request->getData('confirm_password')) {
+            $data = $this->request->getData();
+            $password = $data['password'] ?? '';
+            $confirmPassword = $data['confirm_password'] ?? '';
+            if ($password === '' && $confirmPassword === '') {
+                unset($data['password'], $data['confirm_password']);
+            } elseif ($password !== $confirmPassword) {
                 $this->Flash->error('Your passwords do not match. Please check your passwords and try again.');
+                return null;
             }
-            if (empty($this->request->getData('password'))) {
-                $password = $this->Users->getOldPassword($id);
-                $user->password = $password;
-            }
+            $user = $this->Users->patchEntity($user, $data);
             if ($this->Users->save($user)) {
                 $data = $user->toArray();
                 $this->Auth->setUser($data);
