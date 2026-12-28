@@ -14,15 +14,15 @@
 <div class="col-lg-6">
     <?= $this->Form->control('name', [
         'class' => 'form-control',
-        'value' => $authUser->name
+        'value' => $user->name
     ]); ?>
     <?= $this->Form->control('email', [
         'class' => 'form-control',
-        'value' => $authUser->email
+        'value' => $user->email
     ]); ?>
     <?= $this->Form->control('gender', [
         'class' => 'form-control',
-        'value' => $authUser->gender
+        'value' => $user->gender
     ]); ?>
 </div>
 

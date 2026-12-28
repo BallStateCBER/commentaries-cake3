@@ -363,6 +363,8 @@ class UsersController extends AppController
 
         if ($this->request->is(['patch', 'post', 'put'])) {
             $user = $this->Users->patchEntity($user, $this->request->getData());
+            // Refresh the view variable with submitted values before rendering.
+            $this->set(compact('user'));
             if ($this->request->getData('password') != $this->request->getData('confirm_password')) {
                 $this->Flash->error('Your passwords do not match. Please check your passwords and try again.');
             }

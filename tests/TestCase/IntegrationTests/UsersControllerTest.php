@@ -75,6 +75,7 @@ class UsersControllerTest extends ApplicationTest
 
         $this->post('/users/my-account', $user);
         $this->assertResponseContains('been updated');
+        $this->assertResponseContains($user['gender']);
 
         $this->get('logout');
 
